@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Pool</title>
+<meta name="claude:search" content="Campus Pool is a ride-sharing website for college campuses, styled like Uber. Students search rides by pickup, destination and time, book a seat or join a waitlist, offer their own rides, and explore a campus map. A small developer panel shows which data structure ran.">
+<style>
+:root{--bg:#fff;--ink:#000;--mut:#6b6b6b;--fill:#f3f3f3;--line:#e2e2e2;--btn:#000;--btn-ink:#fff;--band:#000;--band-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--ink:#fff;--mut:#a3a3a3;--fill:#1c1c1c;--line:#2c2c2c;--btn:#fff;--btn-ink:#000;--band:#1c1c1c;--band-ink:#fff}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--ink:#fff;--mut:#a3a3a3;--fill:#1c1c1c;--line:#2c2c2c;--btn:#fff;--btn-ink:#000;--band:#1c1c1c;--band-ink:#fff}
+:root{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:20}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#000;color:#fff}
+.bar{max-width:1120px;margin:0 auto;height:64px;display:flex;align-items:center;gap:28px;padding:0 20px}
+.logo{font-weight:700;font-size:24px;letter-spacing:-.04em;text-decoration:none}
+nav{display:flex;gap:22px;margin-left:8px}nav a{text-decoration:none;font-size:15px;font-weight:500;color:#fff}
+@media(max-width:640px){nav{display:none}}
+.sp{flex:1}
+.pill{border:0;border-radius:999px;padding:10px 18px;font:500 15px inherit;cursor:pointer;background:var(--btn);color:var(--btn-ink)}
+header .pill{background:#fff;color:#000}
+.pill.alt{background:var(--fill);color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:#000;color:#fff;padding:56px 0 72px}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:1fr}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center}}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.03;letter-spacing:-.045em;font-weight:700;margin:0 0 14px}
+.hero p{color:#bdbdbd;font-size:19px;max-width:30ch;margin:0}
+.box{background:#fff;color:#000;border-radius:14px;padding:22px}
+.box h2{font-size:26px;letter-spacing:-.03em;margin:0 0 14px}
+.field{position:relative;margin-bottom:10px}
+.field label{position:absolute;left:14px;top:7px;font-size:11px;color:#6b6b6b;font-weight:500}
+.field input,.field select{width:100%;height:56px;padding:22px 14px 4px;border:2px solid transparent;border-radius:8px;background:#f3f3f3;color:#000;font:500 16px inherit;appearance:none;-webkit-appearance:none}
+.field input:focus,.field select:focus{outline:0;border-color:#000;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box .pill{background:#000;color:#fff;width:100%;height:52px;border-radius:8px;font-size:16px}
+.links{display:flex;gap:16px;margin-top:12px;font-size:14px}
+.links button{background:none;border:0;padding:0;font:500 14px inherit;text-decoration:underline;cursor:pointer;color:#000}
+.drop{position:absolute;left:0;right:0;top:58px;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);z-index:6;overflow:hidden}
+.drop div{padding:13px 14px;cursor:pointer;font-weight:500;color:#000}.drop div:hover{background:#f3f3f3}
+section{padding:64px 0}
+h3{font-size:34px;letter-spacing:-.035em;line-height:1.1;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.chip{border:0;border-radius:999px;padding:9px 16px;font:500 14px inherit;background:var(--fill);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--btn);color:var(--btn-ink)}
+.mini{display:flex;gap:8px}.mini input,.mini select{height:38px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);padding:0 14px;font:500 14px inherit;width:92px}
+.mini select{width:auto}
+.meta{color:var(--mut);font-size:14px;margin:14px 0}
+.row{display:grid;grid-template-columns:78px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.row .t{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.row b{font-size:18px;letter-spacing:-.02em}.row small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.price{text-align:right;font-size:20px;font-weight:700}.price .pill{margin-top:6px;padding:8px 16px;font-size:14px;display:block;margin-left:auto}
+.badge{display:inline-block;font-size:12px;font-weight:600;background:var(--fill);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:2px}
+.empty{padding:40px 0;color:var(--mut);border-top:1px solid var(--line)}
+.band{background:var(--band);color:var(--band-ink)}
+.band .lead{color:#a3a3a3}
+.band .field input,.band .field select{background:#fff}
+.formgrid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.formgrid{grid-template-columns:repeat(3,1fr)}}
+.band .pill{background:#fff;color:#000;margin-top:8px}
+.cols{display:grid;gap:40px;grid-template-columns:1fr}@media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.pop{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);font-size:19px;font-weight:500;letter-spacing:-.02em}
+.pop span{color:var(--mut);font-size:15px;font-weight:400}
+.trip{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.trip small{display:block;color:var(--mut)}
+.linkbtn{background:none;border:0;font:500 14px inherit;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0}
+.map{background:var(--fill);border-radius:14px;padding:10px}
+.map svg{width:100%;height:auto;display:block}
+.map text{font:600 12px "Helvetica Neue",Arial,sans-serif;user-select:none}
+.reach{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 14px}
+.ctl input[type=range]{width:180px;accent-color:var(--ink)}
+footer{background:#000;color:#fff;padding:44px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}footer span{color:#a3a3a3;font-size:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#fff;color:#000;border-radius:8px;padding:12px 18px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.on{opacity:1}
+#dev{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25}
+#dev>button{border:1px solid #444;background:#000;color:#fff;border-radius:999px;padding:8px 14px;font:500 13px ui-monospace,Menlo,monospace;cursor:pointer}
+#devp{display:none;position:absolute;right:0;bottom:44px;width:min(340px,calc(100vw - 32px));background:#000;color:#e6e6e6;border:1px solid #333;border-radius:12px;padding:14px;font:12.5px/1.6 ui-monospace,Menlo,monospace}
+#devp.on{display:block}#devp b{color:#fff}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#top">Campus Pool</a>
+<nav><a href="#rides">Ride</a><a href="#drive">Drive</a><a href="#map">Map</a><a href="#trips">Trips</a></nav><div class="sp"></div>
+<a href="#drive"><button class="pill">Offer a ride</button></a></div></header>
+
+<div id="top" class="hero"><div class="wrap">
+<div><h1>Go anywhere on campus.</h1><p>Share a ride with someone already headed your way.</p></div>
+<div class="box"><h2>Find a ride</h2>
+<div class="field"><label>Pickup</label><select id="qf"></select></div>
+<div class="field"><label>Dropoff</label><input id="qt" placeholder="Where to?" autocomplete="off"><div class="drop" id="drop" hidden></div></div>
+<div class="two"><div class="field"><label>Leave around</label><input id="qn" type="time"></div><div class="field"><label>Flexibility</label><select id="qw"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></div></div>
+<button class="pill" id="go">Search</button>
+<div class="links"><button id="save">Save this route</button><span id="savedlist"></span></div></div>
+</div></div>
+
+<section id="rides"><div class="wrap">
+<h3>Available rides</h3><p class="lead">Today, around campus</p>
+<div class="filters"><button class="chip on" data-s="best">Best match</button><button class="chip" data-s="time">Earliest</button><button class="chip" data-s="fare">Cheapest</button><button class="chip" data-s="seats">Most seats</button>
+<div class="mini"><input id="fmin" type="number" placeholder="Min ₹"><input id="fmax" type="number" placeholder="Max ₹"></div></div>
+<div class="meta" id="meta"></div><div id="list"></div>
+</div></section>
+
+<section class="band" id="drive"><div class="wrap">
+<h3>Heading out anyway?</h3><p class="lead">Post your ride and let others split the fare.</p>
+<div class="formgrid">
+<div class="field"><label>From</label><select id="pf"></select></div><div class="field"><label>To</label><select id="pt"></select></div><div class="field"><label>Departure</label><input id="pn" type="time" value="09:00"></div>
+<div class="field"><label>Seats</label><input id="ps" type="number" min="1" max="6" value="3"></div><div class="field"><label>Fare per seat (₹)</label><input id="pp" type="number" min="0" value="40"></div><div class="field"><label>Your name</label><input id="pd" value="You"></div></div>
+<button class="pill" id="post">Post ride</button>
+</div></section>
+
+<section id="map"><div class="wrap">
+<h3>Where can you get to?</h3><p class="lead">Tap a place to set your pickup. Roads are drawn with distances in km.</p>
+<div class="ctl"><button class="chip on" id="m1">Within distance</button><button class="chip" id="m2">Fewest stops</button><label id="bl">Budget <input type="range" id="bud" min="1" max="30" value="8"> <b id="bv">8 km</b></label></div>
+<div class="map"><svg id="svg" viewBox="0 0 560 340"></svg></div><div class="reach" id="reach"></div>
+</div></section>
+
+<section id="trips"><div class="wrap"><div class="cols">
+<div><h3>Your trips</h3><p class="lead">Booked seats and waitlists</p><div id="mine"></div><p><button class="pill alt" id="undo">Undo last booking</button></p></div>
+<div><h3>Popular routes</h3><p class="lead">Most posted this week</p><div id="pop"></div></div>
+</div></div></section>
+
+<footer><div class="wrap"><b style="font-size:22px;letter-spacing:-.04em">Campus Pool</b><span>Built for a data structures project. Share the ride, split the fare.</span></div></footer>
+<div id="toast"></div>
+<div id="dev"><div id="devp"></div><button id="devb">&lt;/&gt; dsa</button></div>
+
+<script>
+let cmp=0,logs=[];
+function run(name,fn){cmp=0;const t=performance.now(),r=fn(),ms=(performance.now()-t).toFixed(3);logs.unshift('<b>'+name+'</b><br>comparisons '+cmp+' · '+ms+' ms');logs=logs.slice(0,5);$('devp').innerHTML=logs.join('<hr style="border:0;border-top:1px solid #333;margin:6px 0">');return r}
+const $=id=>document.getElementById(id);
+class HT{constructor(n=17){this.b=Array.from({length:n},()=>[])}
+h(k){let x=0;k=String(k);for(let i=0;i<k.length;i++)x=(x*31+k.charCodeAt(i))%this.b.length;return x}
+find(k){const c=this.b[this.h(k)];for(let i=0;i<c.length;i++){cmp++;if(c[i][0]===k)return c[i]}return null}
+get(k){const e=this.find(k);return e?e[1]:undefined}has(k){return!!this.find(k)}
+set(k,v){const e=this.find(k);if(e)e[1]=v;else this.b[this.h(k)].push([k,v])}
+del(k){const c=this.b[this.h(k)];for(let i=0;i<c.length;i++)if(c[i][0]===k){c.splice(i,1);return}}
+keys(){const o=[];for(const c of this.b)for(const e of c)o.push(e[0]);return o}}
+class Node{constructor(k,r){this.k=k;this.l=null;this.r=null;this.items=[r]}}
+class BST{constructor(){this.root=null}
+insert(k,r){const f=n=>{if(!n)return new Node(k,r);cmp++;if(k===n.k)n.items.push(r);else if(k<n.k)n.l=f(n.l);else n.r=f(n.r);return n};this.root=f(this.root)}
+range(lo,hi){const o=[];const g=n=>{if(!n)return;cmp++;if(lo<n.k)g(n.l);if(n.k>=lo&&n.k<=hi)o.push(...n.items);if(hi>n.k)g(n.r)};g(this.root);return o}
+min(){let n=this.root;while(n&&n.l)n=n.l;return n?n.items:[]}
+max(){let n=this.root;while(n&&n.r)n=n.r;return n?n.items:[]}
+remove(k,id){const dk=(n,k)=>{if(!n)return null;if(k<n.k){n.l=dk(n.l,k);return n}if(k>n.k){n.r=dk(n.r,k);return n}
+if(!n.l)return n.r;if(!n.r)return n.l;let s=n.r;while(s.l)s=s.l;n.k=s.k;n.items=s.items;n.r=dk(n.r,s.k);return n};
+const d=(n,k)=>{if(!n)return null;cmp++;if(k<n.k){n.l=d(n.l,k);return n}if(k>n.k){n.r=d(n.r,k);return n}
+n.items=n.items.filter(x=>x.id!==id);return n.items.length?n:dk(n,k)};this.root=d(this.root,k)}}
+function quick(a,f,desc){a=a.slice();const q=(lo,hi)=>{if(lo>=hi)return;const p=f(a[hi]);let i=lo;for(let j=lo;j<hi;j++){cmp++;if(desc?f(a[j])>p:f(a[j])<p){[a[i],a[j]]=[a[j],a[i]];i++}}[a[i],a[hi]]=[a[hi],a[i]];q(lo,i-1);q(i+1,hi)};q(0,a.length-1);return a}
+function merge(a,f){if(a.length<2)return a;const m=a.length>>1,L=merge(a.slice(0,m),f),R=merge(a.slice(m),f),o=[];let i=0,j=0;while(i<L.length&&j<R.length){cmp++;o.push(f(L[i])<=f(R[j])?L[i++]:R[j++])}return o.concat(L.slice(i),R.slice(j))}
+function lower(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;cmp++;if(a[m]<x)lo=m+1;else hi=m}return lo}
+function linear(a,q){const o=[];for(const r of a){cmp++;if((r.src+' '+r.dest+' '+r.driver).toLowerCase().indexOf(q)>-1)o.push(r)}return o}
+class Queue{constructor(){this.a=[];this.h=0}push(x){this.a.push(x)}shift(){return this.h<this.a.length?this.a[this.h++]:null}get size(){return this.a.length-this.h}drop(x){const i=this.a.indexOf(x,this.h);if(i>-1)this.a.splice(i,1)}pos(x){return this.a.indexOf(x,this.h)-this.h+1}}
+class Stack{constructor(){this.a=[]}push(x){this.a.push(x)}pop(){return this.a.pop()}}
+const G={Airport:[['Mall',20],['Station',22]],Campus:[['Hostel',1],['Library',1],['Station',5]],Hospital:[['Library',4]],Hostel:[['Campus',1],['Market',3]],Library:[['Campus',1],['Hospital',4]],Market:[['Hostel',3],['Mall',2]],Mall:[['Airport',20],['Market',2],['Station',4]],Station:[['Airport',22],['Campus',5],['Mall',4]]};
+const P={Campus:[250,175],Hostel:[100,85],Library:[100,265],Hospital:[250,305],Market:[270,45],Mall:[430,95],Station:[420,225],Airport:[510,310]};
+const NODES=Object.keys(G);
+function dfs(src,bud){const d={};const g=(u,x)=>{cmp++;if(x>bud)return;if(d[u]!==undefined&&d[u]<=x)return;d[u]=x;for(const[v,w]of G[u])g(v,x+w)};g(src,0);return d}
+function bfs(src){const h={[src]:0},q=new Queue();q.push(src);let u;while((u=q.shift())){for(const[v]of G[u]){cmp++;if(h[v]===undefined){h[v]=h[u]+1;q.push(v)}}}return h}
+
+const rides=[],byDest=new HT(),dupes=new HT(),popular=new HT(),saved=new HT(),tT=new BST(),fT=new BST(),undo=new Stack();
+let id=1,trips=[],sortBy='best',gSel='Campus',gMode='dfs';
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const tm=s=>{const p=s.split(':');return+p[0]*60+ +p[1]};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+function addRide(src,dest,time,seats,fare,driver){const k=src+'|'+dest+'|'+time;if(dupes.has(k))return null;
+const r={id:id++,src,dest,time,seats,fare,driver,wait:new Queue()};rides.push(r);dupes.set(k,1);
+const l=byDest.get(dest)||[];l.push(r);byDest.set(dest,l);tT.insert(time,r);fT.insert(fare,r);
+const rk=src+' → '+dest;popular.set(rk,(popular.get(rk)||0)+1);return r}
+[['Campus','Station',510,3,30,'Meera'],['Campus','Mall',540,2,45,'Rohan'],['Hostel','Airport',360,3,180,'Kabir'],['Campus','Station',525,1,35,'Isha'],['Library','Hospital',600,2,50,'Dev'],['Campus','Market',555,0,25,'Tara'],['Station','Campus',1050,3,30,'Neel'],['Hostel','Mall',720,2,40,'Anya'],['Campus','Station',1020,2,32,'Zoya'],['Hostel','Library',495,3,15,'Sara'],['Station','Hostel',1080,2,35,'Vikram'],['Mall','Campus',900,3,40,'Pooja'],['Campus','Library',480,2,10,'Arjun'],['Market','Hostel',780,2,20,'Lina'],['Hospital','Campus',840,1,45,'Omar'],['Campus','Airport',420,3,170,'Rhea'],['Library','Campus',1005,2,12,'Kiran']].forEach(a=>addRide(...a));
+const dests=()=>merge(byDest.keys(),x=>x.toLowerCase());
+
+function search(){
+const f=$('qf').value,q=$('qt').value.trim(),near=$('qn').value,w=+$('qw').value,lo=$('fmin').value,hi=$('fmax').value;
+const res=run('hash · linear · BST range · sort',()=>{let pool=rides;
+if(q){const ex=dests().find(d=>d.toLowerCase()===q.toLowerCase());pool=ex?byDest.get(ex):linear(rides,q.toLowerCase())}
+if(f)pool=pool.filter(r=>r.src===f);
+if(near){const t=tm(near),s=new HT();tT.range(t-w,t+w).forEach(r=>s.set(r.id,1));pool=pool.filter(r=>s.has(r.id))}
+if(lo!==''||hi!==''){const s=new HT();fT.range(lo===''?0:+lo,hi===''?1e9:+hi).forEach(r=>s.set(r.id,1));pool=pool.filter(r=>s.has(r.id))}
+const t=near?tm(near):null;
+const score=r=>(q&&(r.dest+r.src).toLowerCase().indexOf(q.toLowerCase())>-1?50:0)+(t!==null?Math.max(0,30-Math.abs(r.time-t)/3):0)+r.seats*2-r.fare/10;
+return sortBy==='best'?merge(pool,r=>-score(r)):sortBy==='time'?merge(pool,r=>r.time):sortBy==='fare'?quick(pool,r=>r.fare):quick(pool,r=>r.seats,true)});
+const e=tT.min()[0],l=tT.max()[0];
+$('meta').textContent=res.length+' ride'+(res.length===1?'':'s')+(e?' · earliest '+fmt(e.time)+', latest '+fmt(l.time):'');
+$('list').innerHTML=res.length?res.map((r,i)=>'<div class="row"><div class="t">'+fmt(r.time)+'</div><div><b>'+r.src+' to '+r.dest+'</b>'+(sortBy==='best'&&i<3?'<span class="badge">Top pick</span>':'')+'<small>'+r.driver+' · '+(r.seats?r.seats+' seat'+(r.seats>1?'s':'')+' left':'Full, '+r.wait.size+' waiting')+'</small></div><div class="price">₹'+r.fare+'<button class="pill" data-b="'+r.id+'">'+(r.seats?'Book':'Join waitlist')+'</button></div></div>').join(''):'<div class="empty">No rides match that search. Try widening the time or fare. <button class="linkbtn" id="clr">Clear filters</button></div>';
+if(!res.length){const alt=q?rides.filter(r=>(r.src+' '+r.dest).toLowerCase().indexOf(q.toLowerCase())>-1):[];const pick=merge(alt.length?alt:rides,r=>r.time).slice(0,4);$('list').innerHTML+='<div class="meta">'+(alt.length?'Same route, different filters':'Other rides today')+'</div>'+pick.map(r=>'<div class="row"><div class="t">'+fmt(r.time)+'</div><div><b>'+r.src+' to '+r.dest+'</b><small>'+r.driver+' · '+(r.seats?r.seats+' seat'+(r.seats>1?'s':'')+' left':'Full, '+r.wait.size+' waiting')+'</small></div><div class="price">₹'+r.fare+'<button class="pill" data-b="'+r.id+'">'+(r.seats?'Book':'Join waitlist')+'</button></div></div>').join('')}}
+function side(){
+$('mine').innerHTML=trips.length?trips.map(t=>'<div class="trip"><div><b>'+t.r.src+' to '+t.r.dest+'</b><small>'+fmt(t.r.time)+' · '+(t.w?'Waitlist, position '+t.r.wait.pos(t):'Confirmed')+'</small></div></div>').join(''):'<div class="empty">No trips yet. Book a ride above.</div>';
+const mine=rides.filter(r=>r.driver==='You');
+$('mine').innerHTML+=mine.length?'<h4 style="margin:22px 0 6px">Rides you posted</h4>'+mine.map(r=>'<div class="trip"><div><b>'+r.src+' to '+r.dest+'</b><small>'+fmt(r.time)+' · ₹'+r.fare+'</small></div><button class="linkbtn" data-c="'+r.id+'">Cancel</button></div>').join(''):'';
+const p=quick(popular.keys().map(k=>[k,popular.get(k)]),x=>x[1],true).slice(0,5);
+$('pop').innerHTML=p.map(x=>'<div class="pop">'+x[0]+'<span>'+x[1]+' ride'+(x[1]>1?'s':'')+'</span></div>').join('');
+const s=saved.get('me')||[];$('savedlist').innerHTML=s.map(x=>'<button class="linkbtn" data-sv="'+x+'">'+x+'</button>').join(' · ')}
+function all(){search();side()}
+
+function drawMap(){
+const d=run(gMode==='dfs'?'graph DFS (distance budget)':'graph BFS (queue)',()=>gMode==='dfs'?dfs(gSel,+$('bud').value):bfs(gSel));
+let s='';for(const a of NODES)for(const[b,w]of G[a])if(a<b){const on=d[a]!==undefined&&d[b]!==undefined;s+='<line x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="'+(on?'#000':'#c4c4c4')+'" stroke-width="'+(on?2.5:1.5)+'"/><text x="'+(P[a][0]+P[b][0])/2+'" y="'+((P[a][1]+P[b][1])/2-5)+'" fill="#6b6b6b" text-anchor="middle" style="font-weight:500;font-size:11px">'+w+' km</text>'}
+for(const n of NODES){const on=d[n]!==undefined,me=n===gSel;s+='<g data-n="'+n+'" style="cursor:pointer"><circle cx="'+P[n][0]+'" cy="'+P[n][1]+'" r="'+(me?20:16)+'" fill="'+(me?'#000':on?'#fff':'#f3f3f3')+'" stroke="'+(on?'#000':'#c4c4c4')+'" stroke-width="2.5"/><text x="'+P[n][0]+'" y="'+(P[n][1]+4)+'" text-anchor="middle" fill="'+(me?'#fff':'#000')+'">'+(on&&!me?(gMode==='dfs'?d[n]:d[n]):'')+'</text><text x="'+P[n][0]+'" y="'+(P[n][1]+(P[n][1]>290?-26:34))+'" text-anchor="middle" fill="#000" style="font-size:13px">'+n+'</text></g>'}
+$('svg').innerHTML=s;
+$('reach').innerHTML=Object.keys(d).filter(k=>k!==gSel).sort().map(k=>'<button class="chip" data-go="'+k+'">'+k+' · '+d[k]+(gMode==='dfs'?' km':' stop'+(d[k]>1?'s':''))+'</button>').join('')||'<span class="meta">Nothing in range. Try a bigger budget.</span>';
+$('bl').style.display=gMode==='dfs'?'':'none';$('bv').textContent=$('bud').value+' km'}
+
+function mount(){
+const opt=(sel,arr,first)=>{if(first){const o=document.createElement('option');o.value='';o.textContent=first;sel.appendChild(o)}arr.forEach(n=>{const o=document.createElement('option');o.textContent=n;sel.appendChild(o)})};
+opt($('qf'),NODES.slice().sort(),'Anywhere');opt($('pf'),NODES.slice().sort());opt($('pt'),NODES.slice().sort());$('pt').value='Station';
+$('go').onclick=()=>{search();$('drop').hidden=true;location.hash='rides'};
+['fmin','fmax'].forEach(i=>$(i).oninput=search);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sortBy=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));search()});
+$('qt').oninput=()=>{const v=$('qt').value.trim().toLowerCase();if(!v){$('drop').hidden=true;return}
+const arr=dests().map(x=>x.toLowerCase()),o=dests();
+const out=run('binary search (lower bound)',()=>{let i=lower(arr,v);const r=[];while(i<arr.length&&arr[i].indexOf(v)===0&&r.length<5){r.push(o[i]);i++}return r});
+$('drop').innerHTML=out.map(x=>'<div data-d="'+x+'">'+x+'</div>').join('');$('drop').hidden=!out.length};
+$('drop').onclick=e=>{if(e.target.dataset.d){$('qt').value=e.target.dataset.d;$('drop').hidden=true;search()}};
+$('save').onclick=()=>{const q=$('qt').value.trim();if(!q)return toast('Type a destination first');const s=saved.get('me')||[];if(s.indexOf(q)<0)s.push(q);run('hash table set (saved routes)',()=>saved.set('me',s));side();toast('Route saved')};
+$('savedlist').onclick=e=>{const v=e.target.dataset.sv;if(v){run('hash table get (saved routes)',()=>saved.get('me'));$('qt').value=v;search();location.hash='rides'}};
+$('list').onclick=e=>{if(e.target.id==='clr'){['qf','qt','qn','fmin','fmax'].forEach(i=>$(i).value='');search();return}const b=e.target.dataset.b;if(!b)return;const r=rides.find(x=>x.id===+b);let t;
+if(r.seats>0){r.seats--;t={r,w:false};toast('Seat booked')}else{t={r,w:true};r.wait.push(t);toast('You’re on the waitlist')}
+run(t.w?'queue enqueue (waitlist)':'seat booked, stack push',()=>{trips.push(t);undo.push(t)});all()};
+$('undo').onclick=()=>{const t=run('stack pop (undo)',()=>undo.pop());if(!t)return toast('Nothing to undo');
+if(t.w)t.r.wait.drop(t);else{t.r.seats++;const n=t.r.wait.shift();if(n){t.r.seats--;n.w=false}}
+trips=trips.filter(x=>x!==t);all();toast('Booking undone')};
+$('post').onclick=()=>{const s=$('pf').value,d=$('pt').value;if(s===d)return toast('Pickup and dropoff must differ');
+const r=run('hash duplicate check + BST insert',()=>addRide(s,d,tm($('pn').value),+$('ps').value,+$('pp').value,$('pd').value||'You'));
+if(!r)return toast('That ride is already posted');toast('Ride posted');all()};
+$('mine').onclick=e=>{const c=e.target.dataset.c;if(!c)return;const r=rides.find(x=>x.id===+c);
+run('BST delete (3 cases) + hash remove',()=>{tT.remove(r.time,r.id);fT.remove(r.fare,r.id);byDest.set(r.dest,byDest.get(r.dest).filter(x=>x.id!==r.id));dupes.del(r.src+'|'+r.dest+'|'+r.time)});
+rides.splice(rides.indexOf(r),1);trips=trips.filter(t=>t.r!==r);all();toast('Ride cancelled')};
+$('svg').onclick=e=>{const g=e.target.closest('[data-n]');if(g){gSel=g.dataset.n;drawMap()}};
+$('bud').oninput=drawMap;
+$('m1').onclick=()=>{gMode='dfs';$('m1').classList.add('on');$('m2').classList.remove('on');drawMap()};
+$('m2').onclick=()=>{gMode='bfs';$('m2').classList.add('on');$('m1').classList.remove('on');drawMap()};
+$('reach').onclick=e=>{const k=e.target.dataset.go;if(!k)return;$('qf').value=gSel;$('qt').value=k;search();location.hash='rides'};
+$('devb').onclick=()=>$('devp').classList.toggle('on');
+document.addEventListener('click',e=>{if(!e.target.closest('.field'))$('drop').hidden=true});
+$('devp').innerHTML='Developer panel: shows the data structure behind each action.';
+}
+mount();all();drawMap();
+</script>
+</body>
+</html>
